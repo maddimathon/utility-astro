@@ -19,6 +19,16 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.1** — 2026-11-28
+
+### Misc. Breaking
+- Removed css from the npm files inclusion
+
+### Fixed
+- Fix to bundled ElementToggle
+- Updated to utility-sass@0.3.3
+
+
 ## **0.3.0** — 2026-11-24
 
 ### Misc. Breaking

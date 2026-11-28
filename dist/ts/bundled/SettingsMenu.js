@@ -1579,30 +1579,31 @@ var VariableInspector = class _VariableInspector {
   })(Samples = VariableInspector2.Samples || (VariableInspector2.Samples = {}));
 })(VariableInspector || (VariableInspector = {}));
 
-// src/ts/classes/JsCookie.ts
+// dist/ts/classes/JsCookie.js
 var JsCookie = class {
   constructor(name, pathOrOpts, dep_expireDays = null, dep_defaultValue = null, dep_copyToLocalStorage = false) {
+    var _a, _b, _c, _d, _e;
     this.name = name;
     const maxAge = 60 * 60 * 24 * 365 * 5;
     this.opts = typeof pathOrOpts !== "object" ? {
       copyToLocalStorage: dep_copyToLocalStorage,
       domain: void 0,
-      expireDays: dep_expireDays ?? null,
-      fallbackValue: dep_defaultValue ?? null,
+      expireDays: dep_expireDays !== null && dep_expireDays !== void 0 ? dep_expireDays : null,
+      fallbackValue: dep_defaultValue !== null && dep_defaultValue !== void 0 ? dep_defaultValue : null,
       maxAge,
-      path: pathOrOpts ?? "/"
+      path: pathOrOpts !== null && pathOrOpts !== void 0 ? pathOrOpts : "/"
     } : {
-      copyToLocalStorage: pathOrOpts?.copyToLocalStorage ?? false,
-      domain: pathOrOpts?.domain,
-      expireDays: pathOrOpts?.expireDays ?? null,
-      fallbackValue: pathOrOpts?.fallbackValue ?? null,
-      maxAge: pathOrOpts?.maxAge ?? maxAge,
-      path: pathOrOpts?.path ?? "/"
+      copyToLocalStorage: (_a = pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.copyToLocalStorage) !== null && _a !== void 0 ? _a : false,
+      domain: pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.domain,
+      expireDays: (_b = pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.expireDays) !== null && _b !== void 0 ? _b : null,
+      fallbackValue: (_c = pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.fallbackValue) !== null && _c !== void 0 ? _c : null,
+      maxAge: (_d = pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.maxAge) !== null && _d !== void 0 ? _d : maxAge,
+      path: (_e = pathOrOpts === null || pathOrOpts === void 0 ? void 0 : pathOrOpts.path) !== null && _e !== void 0 ? _e : "/"
     };
   }
   /**
    * Empties the contents of this cookie.
-   * 
+   *
    * @deprecated 0.1.0-beta.0
    */
   delete() {
@@ -1623,7 +1624,7 @@ var JsCookie = class {
   }
   /**
    * Empties the contents of this cookie.
-   * 
+   *
    * @since 0.1.0-beta.0 — Renamed from delete to remove.
    */
   remove() {
@@ -1636,6 +1637,7 @@ var JsCookie = class {
    * Sets this browser cookie.
    */
   set(value, expireDays = this.opts.expireDays) {
+    var _a, _b, _c;
     if (this.opts.copyToLocalStorage) {
       window.localStorage.setItem(this.name, value);
     }
@@ -1649,9 +1651,9 @@ var JsCookie = class {
     })() : null;
     const cookie = {
       [this.name]: value,
-      domain: this.opts.domain ?? null,
-      expires: expiry?.date?.length ? expiry.date : null,
-      "max-age": expiry?.date?.length ? expiry.expireDays <= 0 ? 0 : null : String(this.opts.maxAge),
+      domain: (_a = this.opts.domain) !== null && _a !== void 0 ? _a : null,
+      expires: ((_b = expiry === null || expiry === void 0 ? void 0 : expiry.date) === null || _b === void 0 ? void 0 : _b.length) ? expiry.date : null,
+      "max-age": ((_c = expiry === null || expiry === void 0 ? void 0 : expiry.date) === null || _c === void 0 ? void 0 : _c.length) ? expiry.expireDays <= 0 ? 0 : null : String(this.opts.maxAge),
       path: this.opts.path === false ? null : this.opts.path
     };
     const cookieString = [];
@@ -1664,7 +1666,7 @@ var JsCookie = class {
     document.cookie = cookieString.join("; ");
   }
 };
-((JsCookie2) => {
+(function(JsCookie2) {
   function get(name, opts = {}) {
     const cookie = new JsCookie2(name, opts);
     return cookie.get();
@@ -1682,144 +1684,114 @@ var JsCookie = class {
   JsCookie2.set = set;
 })(JsCookie || (JsCookie = {}));
 
-// src/ts/classes/SettingsMenu.ts
+// dist/ts/classes/SettingsMenu.js
+var __classPrivateFieldGet = function(receiver, state, kind, f) {
+  if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
+  if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
+  return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
+};
+var __classPrivateFieldSet = function(receiver, state, value, kind, f) {
+  if (kind === "m") throw new TypeError("Private method is not writable");
+  if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
+  if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
+  return kind === "a" ? f.call(receiver, value) : f ? f.value = value : state.set(receiver, value), value;
+};
+var __rest = function(s, e) {
+  var t = {};
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+    t[p] = s[p];
+  if (s != null && typeof Object.getOwnPropertySymbols === "function")
+    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+        t[p[i]] = s[p[i]];
+    }
+  return t;
+};
+var _SettingsMenu_attributeKeys;
+var _SettingsMenu_cookies;
+var _SettingsMenu_defaults;
+var _SettingsMenu_inputs;
+var _SettingsMenu_resetButton;
+var _SettingsMenu_targetElement;
+var _SettingsMenu_set_default_listeners;
+var _SettingsMenu_setup_attr_keys;
+var _SettingsMenu_update_allInputs_running;
+var _SettingsMenu_update_allInputs_timeout;
 var SettingsMenu = class _SettingsMenu {
-  /**
-   * Not to be used directly. Use {@link SettingsMenu.new} instead.
-   */
-  constructor(elements, cookieNamer, opts) {
-    this.cookieNamer = cookieNamer;
-    this.opts = opts;
-    this.#inputs = elements.inputs;
-    this.menu = elements.menu;
-    this.#resetButton = elements.resetButton;
-    this.#targetElement = elements.target;
-    this.resetButtonClicked = this.resetButtonClicked.bind(this);
-    this.settingSelected = this.settingSelected.bind(this);
-    this.update_allInputs = this.update_allInputs.bind(this);
-    this._update_input = this._update_input.bind(this);
-  }
   /**
    * Sets up a new instance.
    */
-  static async new(target, menu, {
-    cookieNamer,
-    ...opts
-  } = {}) {
-    const inputs = Array.from(menu.querySelectorAll(
-      opts.selectors?.inputs || "input[data-settings-input]"
-    ) ?? []);
+  static async new(target, menu, _a = {}) {
+    var _b, _c, _d, _e, _f, _g, _h, _j, _k;
+    var { cookieNamer } = _a, opts = __rest(_a, ["cookieNamer"]);
+    const inputs = Array.from((_c = menu.querySelectorAll(((_b = opts.selectors) === null || _b === void 0 ? void 0 : _b.inputs) || "input[data-settings-input]")) !== null && _c !== void 0 ? _c : []);
     if (!inputs.length) {
       if (opts.debug) {
         console.debug("SettingsMenu.new() - failed, no inputs", { inputs, menu });
       }
       return void 0;
     }
-    const optsComplete = {
-      ...opts,
-      cookieCacheExpireDays: opts.cookieCacheExpireDays ?? 7,
-      cookiePrefix: opts.cookiePrefix ?? "",
-      defaultCookieCache: opts.defaultCookieCache ?? false,
-      domain: menu.getAttribute(
-        opts.selectors?.domainAttr || "data-settings-domain"
-      ) || void 0,
-      path: menu.getAttribute(
-        opts.selectors?.pathAttr || "data-settings-path"
-      ) || "/"
-    };
-    const resetButton = menu.querySelector(
-      optsComplete.selectors?.resetButton || "button[data-settings-reset]"
-    );
-    cookieNamer = cookieNamer ?? ((attr) => optsComplete.cookiePrefix + attr);
-    const instance = new _SettingsMenu(
-      { inputs, menu, resetButton, target },
-      cookieNamer,
-      optsComplete
-    );
+    const optsComplete = Object.assign(Object.assign({}, opts), { cookieCacheExpireDays: (_d = opts.cookieCacheExpireDays) !== null && _d !== void 0 ? _d : 7, cookiePrefix: (_e = opts.cookiePrefix) !== null && _e !== void 0 ? _e : "", defaultCookieCache: (_f = opts.defaultCookieCache) !== null && _f !== void 0 ? _f : false, domain: menu.getAttribute(((_g = opts.selectors) === null || _g === void 0 ? void 0 : _g.domainAttr) || "data-settings-domain") || void 0, path: menu.getAttribute(((_h = opts.selectors) === null || _h === void 0 ? void 0 : _h.pathAttr) || "data-settings-path") || "/" });
+    const resetButton = menu.querySelector(((_j = optsComplete.selectors) === null || _j === void 0 ? void 0 : _j.resetButton) || "button[data-settings-reset]");
+    cookieNamer = cookieNamer !== null && cookieNamer !== void 0 ? cookieNamer : ((attr) => optsComplete.cookiePrefix + attr);
+    const instance = new _SettingsMenu({ inputs, menu, resetButton, target }, cookieNamer, optsComplete);
     if (optsComplete.debug) {
       console.debug("SettingsMenu.new() - constructed", { menu, instance });
     } else if (optsComplete.logResults) {
-      console.info(
-        `[SettingsMenu] new: ${menu.id ?? ""}`,
-        "\nmenu: ",
-        instance?.menu,
-        "\nopts: ",
-        instance?.opts
-      );
+      console.info(`[SettingsMenu] new: ${(_k = menu.id) !== null && _k !== void 0 ? _k : ""}`, "\nmenu: ", instance === null || instance === void 0 ? void 0 : instance.menu, "\nopts: ", instance === null || instance === void 0 ? void 0 : instance.opts);
     }
-    return Promise.all(
-      instance.#inputs.map(
-        async (input) => {
-          const attr = input.getAttribute("name");
-          if (!attr) {
-            if (instance.opts.debug) {
-              console.debug("SettingsMenu.new() setupInput - returning early", {
-                input,
-                attr,
-                menu: instance.menu.id
-              });
-            }
-            return;
-          }
-          return instance._setup_attr_key(attr);
+    return Promise.all(__classPrivateFieldGet(instance, _SettingsMenu_inputs, "f").map(async (input) => {
+      const attr = input.getAttribute("name");
+      if (!attr) {
+        if (instance.opts.debug) {
+          console.debug("SettingsMenu.new() setupInput - returning early", {
+            input,
+            attr,
+            menu: instance.menu.id
+          });
         }
-      )
-    ).then(
-      () => {
-        instance.update_allInputs();
-        instance.#inputs?.forEach(
-          (input) => input.addEventListener(
-            "change",
-            () => instance.settingSelected(input)
-          )
-        );
-        instance.#resetButton?.addEventListener(
-          "click",
-          instance.resetButtonClicked
-        );
-        return instance;
+        return;
       }
-    );
+      return instance._setup_attr_key(attr);
+    })).then(() => {
+      var _a2, _b2;
+      instance.update_allInputs();
+      (_a2 = __classPrivateFieldGet(instance, _SettingsMenu_inputs, "f")) === null || _a2 === void 0 ? void 0 : _a2.forEach((input) => input.addEventListener("change", () => instance.settingSelected(input)));
+      (_b2 = __classPrivateFieldGet(instance, _SettingsMenu_resetButton, "f")) === null || _b2 === void 0 ? void 0 : _b2.addEventListener("click", instance.resetButtonClicked);
+      return instance;
+    });
   }
   /**
-   * @since 0.1.0-alpha
+   * Not to be used directly. Use {@link SettingsMenu.new} instead.
    */
-  #attributeKeys = [];
-  /**
-   * For storing the cookies made to deal with each option.
-   * 
-   * @since 0.1.0-alpha
-   */
-  #cookies = {};
-  /**
-   * For storing the default value (if any) for each option.
-   * 
-   * @since 0.1.0-alpha
-   */
-  #defaults = {};
-  /**
-   * @since 0.1.0-alpha
-   */
-  #inputs;
-  /**
-   * @since 0.1.0-alpha
-   */
-  #resetButton;
-  /**
-   * @since 0.1.0-alpha
-   */
-  #targetElement;
-  /**
-   * Caches attr keys that have been succesfully set up.
-   * 
-   * @since 0.1.0-beta.0
-   */
-  #set_default_listeners = {};
+  constructor(elements, cookieNamer, opts) {
+    this.cookieNamer = cookieNamer;
+    this.opts = opts;
+    _SettingsMenu_attributeKeys.set(this, []);
+    _SettingsMenu_cookies.set(this, {});
+    _SettingsMenu_defaults.set(this, {});
+    _SettingsMenu_inputs.set(this, void 0);
+    _SettingsMenu_resetButton.set(this, void 0);
+    _SettingsMenu_targetElement.set(this, void 0);
+    _SettingsMenu_set_default_listeners.set(this, {});
+    _SettingsMenu_setup_attr_keys.set(this, {});
+    _SettingsMenu_update_allInputs_running.set(this, false);
+    _SettingsMenu_update_allInputs_timeout.set(this, null);
+    __classPrivateFieldSet(this, _SettingsMenu_inputs, elements.inputs, "f");
+    this.menu = elements.menu;
+    __classPrivateFieldSet(this, _SettingsMenu_resetButton, elements.resetButton, "f");
+    __classPrivateFieldSet(this, _SettingsMenu_targetElement, elements.target, "f");
+    this.resetButtonClicked = this.resetButtonClicked.bind(this);
+    this.settingSelected = this.settingSelected.bind(this);
+    this.update_allInputs = this.update_allInputs.bind(this);
+    this._update_input = this._update_input.bind(this);
+  }
   /**
    * @since 0.1.0-beta.0
    */
   async _set_default(attr) {
-    const _defaultCookie = this.#cookies[attr + "-default"];
+    var _a;
+    const _defaultCookie = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"];
     const _update_allInputs = this.update_allInputs.bind(this);
     let defaultValue = null;
     switch (attr) {
@@ -1832,13 +1804,13 @@ var SettingsMenu = class _SettingsMenu {
           }
           return null;
         };
-        if (!this.#set_default_listeners[attr]) {
+        if (!__classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr]) {
           window.matchMedia(`( prefers-color-scheme: no-preference )`).addEventListener("change", () => {
             const value = getBrightnessMode();
-            value && _defaultCookie?.set(value);
+            value && (_defaultCookie === null || _defaultCookie === void 0 ? void 0 : _defaultCookie.set(value));
             _update_allInputs();
           });
-          this.#set_default_listeners[attr] = true;
+          __classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr] = true;
         }
         defaultValue = getBrightnessMode();
         break;
@@ -1855,13 +1827,13 @@ var SettingsMenu = class _SettingsMenu {
           }
           return "average";
         };
-        if (!this.#set_default_listeners[attr]) {
+        if (!__classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr]) {
           window.matchMedia(`( prefers-contrast: no-preference )`).addEventListener("change", () => {
             const value = getContrastMode();
-            value && _defaultCookie?.set(value);
+            value && (_defaultCookie === null || _defaultCookie === void 0 ? void 0 : _defaultCookie.set(value));
             _update_allInputs();
           });
-          this.#set_default_listeners[attr] = true;
+          __classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr] = true;
         }
         defaultValue = getContrastMode();
         break;
@@ -1872,13 +1844,13 @@ var SettingsMenu = class _SettingsMenu {
           }
           return "no-preference";
         };
-        if (!this.#set_default_listeners[attr]) {
+        if (!__classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr]) {
           window.matchMedia(`( prefers-reduced-motion: no-preference )`).addEventListener("change", () => {
             const value = getMotion();
-            value && _defaultCookie?.set(value);
+            value && (_defaultCookie === null || _defaultCookie === void 0 ? void 0 : _defaultCookie.set(value));
             _update_allInputs();
           });
-          this.#set_default_listeners[attr] = true;
+          __classPrivateFieldGet(this, _SettingsMenu_set_default_listeners, "f")[attr] = true;
         }
         defaultValue = getMotion();
         break;
@@ -1891,19 +1863,16 @@ var SettingsMenu = class _SettingsMenu {
         defaultValue = fieldset.getAttribute("data-settings-menu-custom-setting-default");
         break;
     }
-    if (this.opts.defaultCookieCache && !this.#cookies[attr + "-default"]) {
-      this.#cookies[attr + "-default"] = new JsCookie(
-        this.cookieNamer(attr + "-default"),
-        {
-          copyToLocalStorage: true,
-          domain: this.opts.domain,
-          path: this.opts.path
-        }
-      );
+    if (this.opts.defaultCookieCache && !__classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) {
+      __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"] = new JsCookie(this.cookieNamer(attr + "-default"), {
+        copyToLocalStorage: true,
+        domain: this.opts.domain,
+        path: this.opts.path
+      });
     }
-    this.#defaults[attr] = defaultValue;
-    if (this.#defaults[attr]) {
-      this.#cookies[attr + "-default"]?.set(this.#defaults[attr], this.opts.cookieCacheExpireDays);
+    __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr] = defaultValue;
+    if (__classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]) {
+      (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) === null || _a === void 0 ? void 0 : _a.set(__classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr], this.opts.cookieCacheExpireDays);
     }
     if (this.opts.debug) {
       console.debug("SettingsMenu._set_default()", {
@@ -1912,39 +1881,30 @@ var SettingsMenu = class _SettingsMenu {
         menu: this.menu.id
       });
     }
-    return this.#defaults[attr];
+    return __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr];
   }
-  /**
-   * Caches attr keys that have been succesfully set up.
-   * 
-   * @since 0.1.0-beta.0
-   */
-  #setup_attr_keys = {};
   /**
    * @since 0.1.0-alpha
    * @since 0.1.0-beta.0 — Made async.
    */
   async _setup_attr_key(attr, alwaysSetDefault = false) {
-    if (this.#setup_attr_keys[attr] === true) {
+    if (__classPrivateFieldGet(this, _SettingsMenu_setup_attr_keys, "f")[attr] === true) {
       if (alwaysSetDefault) {
         return this._set_default(attr).then(() => {
         });
       }
       return;
     }
-    this.#setup_attr_keys[attr] = true;
-    if (!this.#attributeKeys.includes(attr)) {
-      this.#attributeKeys.push(attr);
+    __classPrivateFieldGet(this, _SettingsMenu_setup_attr_keys, "f")[attr] = true;
+    if (!__classPrivateFieldGet(this, _SettingsMenu_attributeKeys, "f").includes(attr)) {
+      __classPrivateFieldGet(this, _SettingsMenu_attributeKeys, "f").push(attr);
     }
-    if (!this.#cookies[attr]) {
-      this.#cookies[attr] = new JsCookie(
-        this.cookieNamer(attr),
-        {
-          copyToLocalStorage: true,
-          domain: this.opts.domain,
-          path: this.opts.path
-        }
-      );
+    if (!__classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) {
+      __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr] = new JsCookie(this.cookieNamer(attr), {
+        copyToLocalStorage: true,
+        domain: this.opts.domain,
+        path: this.opts.path
+      });
     }
     const defaultValue = await this._set_default(attr);
     if (this.opts.debug) {
@@ -1957,21 +1917,22 @@ var SettingsMenu = class _SettingsMenu {
   }
   /**
    * Triggered by a click lisetener.
-   * 
+   *
    * @since 0.1.0-alpha
    */
   resetButtonClicked() {
-    this.#attributeKeys.forEach((attr) => {
+    __classPrivateFieldGet(this, _SettingsMenu_attributeKeys, "f").forEach((attr) => {
+      var _a, _b, _c, _d;
       const startingCookie = document.cookie;
-      this.#cookies[attr]?.remove();
-      this.#cookies[attr + "-default"]?.remove();
+      (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.remove();
+      (_b = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) === null || _b === void 0 ? void 0 : _b.remove();
       if (this.opts.debug) {
         console.debug("SettingsMenu.resetButtonClicked() - forEach", {
           attr,
-          cookie_get: this.#cookies[attr]?.get(),
-          defaultCookieCache_get: this.#cookies[attr + "-default"]?.get(),
-          cookie: this.#cookies[attr],
-          defaultCookieCache: this.#cookies[attr + "-default"],
+          cookie_get: (_c = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _c === void 0 ? void 0 : _c.get(),
+          defaultCookieCache_get: (_d = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) === null || _d === void 0 ? void 0 : _d.get(),
+          cookie: __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr],
+          defaultCookieCache: __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"],
           "START - document.cookie": startingCookie,
           "END - document.cookie": document.cookie
         });
@@ -1979,25 +1940,25 @@ var SettingsMenu = class _SettingsMenu {
     });
     if (this.opts.debug) {
       console.debug("SettingsMenu.resetButtonClicked() - before update_allInputs", {
-        attributeKeys: this.#attributeKeys.map(
-          (attr) => ({
+        attributeKeys: __classPrivateFieldGet(this, _SettingsMenu_attributeKeys, "f").map((attr) => {
+          var _a, _b;
+          return {
             attr,
-            cookie: this.#cookies[attr]?.get(),
-            defaultCookieCache: this.#cookies[attr + "-default"]?.get()
-          })
-        )
+            cookie: (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.get(),
+            defaultCookieCache: (_b = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) === null || _b === void 0 ? void 0 : _b.get()
+          };
+        })
       });
     }
-    this.update_allInputs().then(
-      () => this.opts.debug && console.debug("SettingsMenu.resetButtonClicked() - after update_allInputs")
-    );
+    this.update_allInputs().then(() => this.opts.debug && console.debug("SettingsMenu.resetButtonClicked() - after update_allInputs"));
   }
   /**
    * A callback for when an input is selected.
-   * 
+   *
    * @since 0.1.0-alpha
    */
   settingSelected(input) {
+    var _a, _b, _c;
     const attr = input.getAttribute("name");
     if (!attr) {
       return;
@@ -2006,62 +1967,47 @@ var SettingsMenu = class _SettingsMenu {
     if (!value) {
       return;
     }
-    this.#targetElement.setAttribute(`data-${attr}`, value);
-    this.#cookies[attr]?.set(value);
+    __classPrivateFieldGet(this, _SettingsMenu_targetElement, "f").setAttribute(`data-${attr}`, value);
+    (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.set(value);
     if (this.opts.debug) {
       console.debug("SettingsMenu.settingSelected()", {
         input,
         attr,
         value,
-        attribute: this.#targetElement.getAttribute(`data-${attr}`),
-        cookie_get: this.#cookies[attr]?.get(),
-        defaultCookieCache_get: this.#cookies[attr + "-default"]?.get(),
+        attribute: __classPrivateFieldGet(this, _SettingsMenu_targetElement, "f").getAttribute(`data-${attr}`),
+        cookie_get: (_b = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _b === void 0 ? void 0 : _b.get(),
+        defaultCookieCache_get: (_c = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr + "-default"]) === null || _c === void 0 ? void 0 : _c.get(),
         menu: this.menu.id
       });
     }
   }
   /**
-   * @since 0.1.0-beta.0
-   */
-  #update_allInputs_running = false;
-  /**
-   * @since 0.1.0-alpha
-   */
-  #update_allInputs_timeout = null;
-  /**
    * @since 0.1.0-alpha
    */
   async update_allInputs() {
-    if (this.#update_allInputs_running) {
+    if (__classPrivateFieldGet(this, _SettingsMenu_update_allInputs_running, "f")) {
       this.opts.debug && console.debug("SettingsMenu.update_allInputs() already running");
       return;
     }
-    this.#update_allInputs_running = true;
-    return new Promise(
-      (resolve) => {
-        this.#inputs?.forEach((input) => {
-          input.checked = false;
-        });
-        const setDefaults = Promise.all(
-          this.#attributeKeys.map((key) => this._set_default(key))
-        );
-        this.#update_allInputs_timeout && clearTimeout(this.#update_allInputs_timeout);
-        this.#update_allInputs_timeout = setTimeout(
-          () => setDefaults.then(
-            () => Promise.all(
-              this.#inputs?.map((i) => this._update_input(i))
-            ).then(() => resolve())
-          ),
-          80
-        );
-      }
-    ).then(() => {
-      this.#update_allInputs_running = false;
+    __classPrivateFieldSet(this, _SettingsMenu_update_allInputs_running, true, "f");
+    return new Promise((resolve) => {
+      var _a;
+      (_a = __classPrivateFieldGet(this, _SettingsMenu_inputs, "f")) === null || _a === void 0 ? void 0 : _a.forEach((input) => {
+        input.checked = false;
+      });
+      const setDefaults = Promise.all(__classPrivateFieldGet(this, _SettingsMenu_attributeKeys, "f").map((key) => this._set_default(key)));
+      __classPrivateFieldGet(this, _SettingsMenu_update_allInputs_timeout, "f") && clearTimeout(__classPrivateFieldGet(this, _SettingsMenu_update_allInputs_timeout, "f"));
+      __classPrivateFieldSet(this, _SettingsMenu_update_allInputs_timeout, setTimeout(() => setDefaults.then(() => {
+        var _a2;
+        return Promise.all((_a2 = __classPrivateFieldGet(this, _SettingsMenu_inputs, "f")) === null || _a2 === void 0 ? void 0 : _a2.map((i) => this._update_input(i))).then(() => resolve());
+      }), 80), "f");
+    }).then(() => {
+      __classPrivateFieldSet(this, _SettingsMenu_update_allInputs_running, false, "f");
     });
   }
   /**
    * Prepares single inputs and sets its current values.
-   * 
+   *
    * @since 0.1.0-beta.0
    */
   async _update_input(input) {
@@ -2076,87 +2022,81 @@ var SettingsMenu = class _SettingsMenu {
       }
       return;
     }
-    return this._setup_attr_key(attr).then(
-      () => {
-        const value = input.getAttribute("value");
-        if (!value) {
-          if (this.opts.debug) {
-            console.debug("SettingsMenu._update_input()", {
-              input,
-              attr,
-              value,
-              menu: this.menu.id
-            });
-          }
-          return;
-        }
-        const current = this.#cookies[attr]?.get() ?? this.#defaults[attr] ?? null;
+    return this._setup_attr_key(attr).then(() => {
+      var _a, _b, _c, _d;
+      const value = input.getAttribute("value");
+      if (!value) {
         if (this.opts.debug) {
           console.debug("SettingsMenu._update_input()", {
             input,
             attr,
             value,
-            current,
-            checked: `${value}` == `${current}`,
-            localStorage: window.localStorage.getItem(this.cookieNamer(attr)),
-            cookie: this.#cookies[attr]?.get(),
-            default: this.#defaults[attr],
             menu: this.menu.id
           });
         }
-        if (!current) {
-          return;
-        }
-        input.checked = `${value}` == `${current}`;
-        if (input.checked) {
-          this.#targetElement.setAttribute(`data-${attr}`, current);
-        }
+        return;
       }
-    );
-  }
-};
-((SettingsMenu2) => {
-  async function run_mapper(target, menu, {
-    selectors = {},
-    ...opts
-  }) {
-    const resetSelector = typeof selectors?.reset === "function" ? menu.id ? selectors.reset(menu.id) : "[data-settings-reset]" : selectors.reset ?? "[data-settings-reset]";
-    return SettingsMenu2.new(target, menu, {
-      ...opts,
-      selectors: {
-        domainAttr: selectors.domainAttr,
-        inputs: selectors.inputs,
-        pathAttr: selectors.pathAttr,
-        resetButton: resetSelector
+      const current = (_c = (_b = (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.get()) !== null && _b !== void 0 ? _b : __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]) !== null && _c !== void 0 ? _c : null;
+      if (this.opts.debug) {
+        console.debug("SettingsMenu._update_input()", {
+          input,
+          attr,
+          value,
+          current,
+          checked: `${value}` == `${current}`,
+          localStorage: window.localStorage.getItem(this.cookieNamer(attr)),
+          cookie: (_d = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _d === void 0 ? void 0 : _d.get(),
+          default: __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr],
+          menu: this.menu.id
+        });
+      }
+      if (!current) {
+        return;
+      }
+      input.checked = `${value}` == `${current}`;
+      if (input.checked) {
+        __classPrivateFieldGet(this, _SettingsMenu_targetElement, "f").setAttribute(`data-${attr}`, current);
       }
     });
   }
-  async function run(settingsMenus, {
-    targetElement,
-    ...opts
-  } = {}) {
-    targetElement = targetElement ?? document.querySelector(opts.selectors?.target || ":root") ?? void 0;
+};
+_SettingsMenu_attributeKeys = /* @__PURE__ */ new WeakMap(), _SettingsMenu_cookies = /* @__PURE__ */ new WeakMap(), _SettingsMenu_defaults = /* @__PURE__ */ new WeakMap(), _SettingsMenu_inputs = /* @__PURE__ */ new WeakMap(), _SettingsMenu_resetButton = /* @__PURE__ */ new WeakMap(), _SettingsMenu_targetElement = /* @__PURE__ */ new WeakMap(), _SettingsMenu_set_default_listeners = /* @__PURE__ */ new WeakMap(), _SettingsMenu_setup_attr_keys = /* @__PURE__ */ new WeakMap(), _SettingsMenu_update_allInputs_running = /* @__PURE__ */ new WeakMap(), _SettingsMenu_update_allInputs_timeout = /* @__PURE__ */ new WeakMap();
+(function(SettingsMenu2) {
+  async function run_mapper(target, menu, _a) {
+    var _b;
+    var { selectors = {} } = _a, opts = __rest(_a, ["selectors"]);
+    const resetSelector = typeof (selectors === null || selectors === void 0 ? void 0 : selectors.reset) === "function" ? menu.id ? selectors.reset(menu.id) : "[data-settings-reset]" : (_b = selectors.reset) !== null && _b !== void 0 ? _b : "[data-settings-reset]";
+    return SettingsMenu2.new(target, menu, Object.assign(Object.assign({}, opts), { selectors: {
+      domainAttr: selectors.domainAttr,
+      inputs: selectors.inputs,
+      pathAttr: selectors.pathAttr,
+      resetButton: resetSelector
+    } }));
+  }
+  async function run(settingsMenus, _a = {}) {
+    var _b, _c;
+    var { targetElement } = _a, opts = __rest(_a, ["targetElement"]);
+    targetElement = (_c = targetElement !== null && targetElement !== void 0 ? targetElement : document.querySelector(((_b = opts.selectors) === null || _b === void 0 ? void 0 : _b.target) || ":root")) !== null && _c !== void 0 ? _c : void 0;
     if (!targetElement) {
       return [];
     }
     const menuArray = hasIterator(settingsMenus) ? Array.from(settingsMenus) : [settingsMenus];
-    return Promise.all(menuArray.map(
-      (menu) => run_mapper(targetElement, menu, opts)
-    )).then(
-      (arr) => arr.filter((i) => !!i)
-    );
+    return Promise.all(menuArray.map((menu) => run_mapper(targetElement, menu, opts))).then((arr) => arr.filter((i) => !!i));
   }
   SettingsMenu2.run = run;
   async function runOnLoad(opts = {}, attrsToSet = []) {
-    const cookieNamer = (attr) => (opts.cookiePrefix ?? "") + attr;
-    const targetElement = document.querySelector(opts.selectors?.target || ":root");
+    var _a;
+    const cookieNamer = (attr) => {
+      var _a2;
+      return ((_a2 = opts.cookiePrefix) !== null && _a2 !== void 0 ? _a2 : "") + attr;
+    };
+    const targetElement = document.querySelector(((_a = opts.selectors) === null || _a === void 0 ? void 0 : _a.target) || ":root");
     window.addEventListener("load", async () => {
       const settingsMenus = document.querySelectorAll("[data-settings-menu]");
-      await SettingsMenu2.run(settingsMenus, {
-        ...opts,
+      await SettingsMenu2.run(settingsMenus, Object.assign(Object.assign({}, opts), {
         cookieNamer,
         targetElement
-      });
+      }));
     }, { once: true });
     if (opts.debug) {
       console.debug("SettingsMenu.runOnLoad()", {
@@ -2165,29 +2105,27 @@ var SettingsMenu = class _SettingsMenu {
       });
     }
     if (attrsToSet.length && targetElement) {
-      attrsToSet.forEach(
-        (attr) => {
-          let value = window.localStorage.getItem(cookieNamer(attr));
-          if (!value && opts.defaultCookieCache) {
-            value = window.localStorage.getItem(cookieNamer(attr + "-default"));
-          }
-          if (value) {
-            targetElement.setAttribute(`data-${attr}`, value);
-          }
-          if (opts.debug) {
-            console.debug("SettingsMenu.runOnLoad() attrsToSet", {
-              attr,
-              value,
-              [`data-${attr}`]: targetElement.getAttribute(`data-${attr}`)
-            });
-          }
+      attrsToSet.forEach((attr) => {
+        let value = window.localStorage.getItem(cookieNamer(attr));
+        if (!value && opts.defaultCookieCache) {
+          value = window.localStorage.getItem(cookieNamer(attr + "-default"));
         }
-      );
+        if (value) {
+          targetElement.setAttribute(`data-${attr}`, value);
+        }
+        if (opts.debug) {
+          console.debug("SettingsMenu.runOnLoad() attrsToSet", {
+            attr,
+            value,
+            [`data-${attr}`]: targetElement.getAttribute(`data-${attr}`)
+          });
+        }
+      });
     }
   }
   SettingsMenu2.runOnLoad = runOnLoad;
   let Selectors;
-  ((Selectors2) => {
+  /* @__PURE__ */ (function(Selectors2) {
     ;
     ;
   })(Selectors = SettingsMenu2.Selectors || (SettingsMenu2.Selectors = {}));
@@ -2196,7 +2134,7 @@ export {
   SettingsMenu
 };
 /*!
- * @maddimathon/utility-astro@0.3.1-draft
+ * @maddimathon/utility-astro@0.3.1
  * @license MIT
  */
 /*! Bundled license information:

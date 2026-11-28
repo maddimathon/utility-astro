@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.1-draft
+ * @maddimathon/utility-astro@0.3.1
  * @license MIT
  */
 var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {
@@ -734,7 +734,7 @@ export class ElementToggle {
         }
         this.setClosingTime();
         this.container.setAttribute('data-toggle-container', 'opening');
-        this.openingTimeout = setTimeout(() => this.container.setAttribute('data-toggle-container', 'open'), 3);
+        this.openingTimeout = setTimeout(() => this.container.setAttribute('data-toggle-container', 'open'), 5);
         this.allButtons.forEach((button) => {
             if (button.getAttribute('aria-controls')) {
                 button.setAttribute('aria-expanded', 'true');

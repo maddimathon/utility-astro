@@ -1074,7 +1074,7 @@ export class ElementToggle {
         this.container.setAttribute( 'data-toggle-container', 'opening' );
         this.openingTimeout = setTimeout(
             () => this.container.setAttribute( 'data-toggle-container', 'open' ),
-            3,
+            5,
         );
 
         this.allButtons.forEach( ( button ) => {

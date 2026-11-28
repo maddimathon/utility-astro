@@ -74,6 +74,26 @@ export class Build extends BuildStage {
     async bundle() {
         this.console.progress( 'bundling javascript...', 1 );
 
+        this.console.verbose( 'copying...', 2 );
+        [
+            'ElementToggle',
+            'JsCookie',
+        ].forEach(
+            filename => this.try(
+                this.fs.copy,
+                this.params.verbose ? 3 : 2,
+                [
+                    [
+                        `${ filename }.js`,
+                        `${ filename }.d.ts`,
+                    ],
+                    this.params.verbose ? 3 : 2,
+                    'dist/ts/bundled',
+                    'dist/ts/classes',
+                ],
+            )
+        );
+
         /** 
          * @type {string[]}
          */
@@ -81,8 +101,6 @@ export class Build extends BuildStage {
 
         this.console.verbose( 'bundling...', 2 );
         await Promise.all( [
-            'ElementToggle',
-            'JsCookie',
             'SettingsMenu',
         ].map(
             filename => {
@@ -93,7 +111,7 @@ export class Build extends BuildStage {
                     this.params.verbose ? 3 : 2,
                     [ {
                         bundle: true,
-                        entryPoints: [ this.fs.pathResolve( `src/ts/classes/${ filename }.ts` ) ],
+                        entryPoints: [ this.fs.pathResolve( `dist/ts/classes/${ filename }.js` ) ],
                         external: [],
                         format: 'esm',
                         outfile: this.fs.pathResolve( `dist/ts/bundled/${ filename }.js` ),
