@@ -19,6 +19,12 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.2** — 2026-11-28
+
+### Fixed
+- Fix to skip link list styles
+
+
 ## **0.3.1** — 2026-11-28
 
 ### Misc. Breaking

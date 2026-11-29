@@ -7,7 +7,7 @@
  */
 /**
  * Utility Astro - Template - Astro
- * @maddimathon/utility-astro/template/astro@0.3.1
+ * @maddimathon/utility-astro/template/astro@0.3.2
  * 
  * https://maddimathon.github.io/utility-astro
  * 
@@ -762,8 +762,9 @@ a.skip-link[href]:has(
     grid-column: 1/-1;
     grid-column: page-start/page-end;
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
 }
 .skip-link-list li {
     margin: 0;

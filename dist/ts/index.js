@@ -16,7 +16,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.1
+ * @maddimathon/utility-astro@0.3.2
  * @license MIT
  */
 export * from './types/index.js';
