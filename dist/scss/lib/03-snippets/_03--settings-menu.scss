@@ -1,5 +1,5 @@
 ///
-/// @package @maddimathon/utility-astro@0.3.2
+/// @package @maddimathon/utility-astro@0.3.3
 /// @since 0.1.0-alpha
 ///
 
@@ -81,6 +81,7 @@ $_mixin_support_base: meta.get-mixin('snippet-support-toggle-block-base');
         @content (settings-menu);
 
         &[data-toggle-container] {
+            overflow: hidden;
             overscroll-behavior: none;
             z-index: $zIndex;
 

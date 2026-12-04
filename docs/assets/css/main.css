@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /*!
  * Utility Astro Documentation
- * @maddimathon/utility-astro@0.3.2
+ * @maddimathon/utility-astro@0.3.3
  * 
  * https://maddimathon.github.io/utility-astro
  * 
@@ -3064,13 +3064,33 @@ body > :where(main) > :where(aside) {
     :where(.js)
         body:has(
             [data-toggle-container='open']:is(
-                [data-toggle-container-type='menu'],
-                [data-toggle-container-type~='menu'],
-                [data-toggle-container-type='modal'],
-                [data-toggle-container-type~='modal']
-            )
-        ):has([data-toggle-control-backdrop]) {
+                    [data-toggle-container-type='menu'],
+                    [data-toggle-container-type~='menu'],
+                    [data-toggle-container-type='modal'],
+                    [data-toggle-container-type~='modal']
+                )
+                [data-toggle-control-backdrop]
+        ) {
         overflow: hidden !important;
+        pointer-events: none !important;
+    }
+    :where(.js)
+        body:has(
+            [data-toggle-container='open']:is(
+                    [data-toggle-container-type='menu'],
+                    [data-toggle-container-type~='menu'],
+                    [data-toggle-container-type='modal'],
+                    [data-toggle-container-type~='modal']
+                )
+                [data-toggle-control-backdrop]
+        )
+        [data-toggle-container='open']:is(
+            [data-toggle-container-type='menu'],
+            [data-toggle-container-type~='menu'],
+            [data-toggle-container-type='modal'],
+            [data-toggle-container-type~='modal']
+        ):has([data-toggle-control-backdrop]) {
+        pointer-events: auto !important;
     }
 }
 @media screen {
@@ -3455,6 +3475,7 @@ body > nav.toggle-nav-menu {
     display: none;
 }
 .website-settings[data-toggle-container] {
+    overflow: hidden;
     overscroll-behavior: none;
     z-index: 100;
 }

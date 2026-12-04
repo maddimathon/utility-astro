@@ -55,9 +55,10 @@ export class SettingsMenu {
         const optsComplete = {
             ...opts,
 
-            cookieCacheExpireDays: opts.cookieCacheExpireDays ?? 7,
+            cookieCacheExpireDays: opts.cookieCacheExpireDays ?? 365,
             cookiePrefix: opts.cookiePrefix ?? '',
             defaultCookieCache: opts.defaultCookieCache ?? false,
+            defaultCookieCacheExpireDays: opts.defaultCookieCacheExpireDays ?? 7,
 
             domain: menu.getAttribute(
                 opts.selectors?.domainAttr || 'data-settings-domain'
@@ -252,7 +253,7 @@ export class SettingsMenu {
                         .matchMedia( `( prefers-color-scheme: no-preference )` )
                         .addEventListener( 'change', () => {
                             const value = getBrightnessMode();
-                            value && _defaultCookie?.set( value );
+                            value && _defaultCookie?.set( value, this.opts.defaultCookieCacheExpireDays );
                             _update_allInputs();
                         } );
 
@@ -290,7 +291,7 @@ export class SettingsMenu {
                         .matchMedia( `( prefers-contrast: no-preference )` )
                         .addEventListener( 'change', () => {
                             const value = getContrastMode();
-                            value && _defaultCookie?.set( value );
+                            value && _defaultCookie?.set( value, this.opts.defaultCookieCacheExpireDays );
                             _update_allInputs();
                         } );
 
@@ -317,7 +318,7 @@ export class SettingsMenu {
                         .matchMedia( `( prefers-reduced-motion: no-preference )` )
                         .addEventListener( 'change', () => {
                             const value = getMotion();
-                            value && _defaultCookie?.set( value );
+                            value && _defaultCookie?.set( value, this.opts.defaultCookieCacheExpireDays );
                             _update_allInputs();
                         } );
 
@@ -354,7 +355,7 @@ export class SettingsMenu {
         this.#defaults[ attr ] = defaultValue;
 
         if ( this.#defaults[ attr ] ) {
-            this.#cookies[ attr + '-default' ]?.set( this.#defaults[ attr ], this.opts.cookieCacheExpireDays );
+            this.#cookies[ attr + '-default' ]?.set( this.#defaults[ attr ], this.opts.defaultCookieCacheExpireDays );
         }
 
         if ( this.opts.debug ) {
@@ -480,7 +481,7 @@ export class SettingsMenu {
         }
 
         this.#targetElement.setAttribute( `data-${ attr }`, value );
-        this.#cookies[ attr ]?.set( value );
+        this.#cookies[ attr ]?.set( value, this.opts.cookieCacheExpireDays );
 
         if ( this.opts.debug ) {
             console.debug( 'SettingsMenu.settingSelected()', {
@@ -781,6 +782,15 @@ export namespace SettingsMenu {
          * @since 0.1.0-beta.0
          */
         defaultCookieCache: boolean;
+
+        /**
+         * Whether to create a cookie that caches the detected default value.
+         * 
+         * @default 7
+         * 
+         * @since 0.3.3
+         */
+        defaultCookieCacheExpireDays: number;
 
         /**
          * Whether to output the results of constructing each toggle element as

@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.2
+ * @maddimathon/utility-astro@0.3.3
  * @license MIT
  */
 

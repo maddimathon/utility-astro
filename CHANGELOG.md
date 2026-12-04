@@ -19,6 +19,13 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.3** — 2026-12-04
+
+### Changed
+- Added pointer-events: none to body on toggle modal open -- trying to address
+  SR bug where VoiceOver will read the content behind the modal in some cases
+
+
 ## **0.3.2** — 2026-11-28
 
 ### Fixed

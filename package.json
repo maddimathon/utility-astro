@@ -1,6 +1,6 @@
 {
     "name": "@maddimathon/utility-astro",
-    "version": "0.3.2",
+    "version": "0.3.3",
 
     "author": "Maddi Mathon (https://www.maddimathon.com/web)",
     "description": "Astro utilities to use in a variety of projects.",

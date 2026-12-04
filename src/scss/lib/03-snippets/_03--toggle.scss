@@ -254,6 +254,13 @@ $_toggle_svg_sel_moving: '#b';
         $separator: comma
     );
 
+    $_sel_isModalAndOpen: selector.is-list(
+        $_selector_any_modal_container,
+        $parentSelector: '[data-toggle-container=open]',
+        $split: false,
+        $unify: true
+    );
+
     @include _toggle-block--base-pseudo-classes using ($location) {
         @content (base--#{$location});
     }
@@ -608,19 +615,18 @@ $_toggle_svg_sel_moving: '#b';
         @include min-height(tokens.$breakpoint_minHeight_fixedHeight) {
             @include selector.add-body-selector(
                 selector.has-list(
-                    selector.is-list(
-                        $_selector_any_modal_container,
-                        $parentSelector: '[data-toggle-container=open]',
-                        $split: false,
-                        $unify: true
-                    ),
+                    selector.nest($_sel_isModalAndOpen, '[data-toggle-control-backdrop]'),
                     $parentSelector: config.$selector_body,
-                    $split: false,
                     $unify: true
                 )
             ) {
-                &:has([data-toggle-control-backdrop]) {
-                    overflow: hidden !important;
+                overflow: hidden !important;
+                pointer-events: none !important;
+
+                #{$_sel_isModalAndOpen} {
+                    @include selector.has('[data-toggle-control-backdrop]', $unify: true) {
+                        pointer-events: auto !important;
+                    }
                 }
             }
         }

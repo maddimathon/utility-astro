@@ -12,6 +12,7 @@
     display: none;
 }
 .website-settings[data-toggle-container] {
+    overflow: hidden;
     overscroll-behavior: none;
     z-index: 100;
 }

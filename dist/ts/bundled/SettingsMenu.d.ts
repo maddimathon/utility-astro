@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.2
+ * @maddimathon/utility-astro@0.3.3
  * @license MIT
  */
 /**
@@ -149,6 +149,14 @@ export declare namespace SettingsMenu {
          * @since 0.1.0-beta.0
          */
         defaultCookieCache: boolean;
+        /**
+         * Whether to create a cookie that caches the detected default value.
+         *
+         * @default 7
+         *
+         * @since 0.3.3
+         */
+        defaultCookieCacheExpireDays: number;
         /**
          * Whether to output the results of constructing each toggle element as
          * it is made.

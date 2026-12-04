@@ -261,13 +261,33 @@
     :where(.js)
         body:has(
             [data-toggle-container="open"]:is(
-                [data-toggle-container-type="menu"],
-                [data-toggle-container-type~="menu"],
-                [data-toggle-container-type="modal"],
-                [data-toggle-container-type~="modal"]
-            )
-        ):has([data-toggle-control-backdrop]) {
+                    [data-toggle-container-type="menu"],
+                    [data-toggle-container-type~="menu"],
+                    [data-toggle-container-type="modal"],
+                    [data-toggle-container-type~="modal"]
+                )
+                [data-toggle-control-backdrop]
+        ) {
         overflow: hidden !important;
+        pointer-events: none !important;
+    }
+    :where(.js)
+        body:has(
+            [data-toggle-container="open"]:is(
+                    [data-toggle-container-type="menu"],
+                    [data-toggle-container-type~="menu"],
+                    [data-toggle-container-type="modal"],
+                    [data-toggle-container-type~="modal"]
+                )
+                [data-toggle-control-backdrop]
+        )
+        [data-toggle-container="open"]:is(
+            [data-toggle-container-type="menu"],
+            [data-toggle-container-type~="menu"],
+            [data-toggle-container-type="modal"],
+            [data-toggle-container-type~="modal"]
+        ):has([data-toggle-control-backdrop]) {
+        pointer-events: auto !important;
     }
 }
 @media screen {
