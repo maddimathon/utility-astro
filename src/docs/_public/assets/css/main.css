@@ -9,7 +9,7 @@
  */
 /*!
  * This stylesheet includes css generated using 
- * @maddimathon/utility-sass@0.3.3
+ * @maddimathon/utility-sass@0.3.4
  * 
  * https://maddimathon.github.io/utility-sass
  */
@@ -3475,7 +3475,6 @@ body > nav.toggle-nav-menu {
     display: none;
 }
 .website-settings[data-toggle-container] {
-    overflow: hidden;
     overscroll-behavior: none;
     z-index: 100;
 }

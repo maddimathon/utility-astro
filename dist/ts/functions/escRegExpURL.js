@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.3
+ * @maddimathon/utility-astro@0.3.4-draft
  * @license MIT
  */
 import { escRegExp } from '@maddimathon/utility-typescript';
