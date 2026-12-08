@@ -19,6 +19,13 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.5** — 2026-12-07
+
+### Fixed
+- Updated SettingsMenu class so that forced-colors mode doesn't change the
+  attribute
+
+
 ## **0.3.4** — 2026-12-07
 
 ### Fixed

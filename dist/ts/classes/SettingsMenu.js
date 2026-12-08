@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.4
+ * @maddimathon/utility-astro@0.3.5
  * @license MIT
  */
 var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {
@@ -362,7 +362,9 @@ export class SettingsMenu {
         if (!attr) {
             return;
         }
-        const value = input.getAttribute('value');
+        const value = this._always_use_default_value(attr)
+            ? __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]
+            : input.getAttribute('value');
         // returns
         if (!value) {
             return;
@@ -410,6 +412,29 @@ export class SettingsMenu {
         });
     }
     /**
+     * @since 0.3.5
+     */
+    _always_use_default_value(attr) {
+        // returns
+        if (attr === 'contrast-mode' && __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr] === 'forced-colors') {
+            return true;
+        }
+        return false;
+    }
+    /**
+     * Get the current value for a setting, falling back to defaults.
+     *
+     * @since 0.3.5
+     */
+    _get_current_value(attr) {
+        var _a, _b, _c, _d;
+        // returns
+        if (this._always_use_default_value(attr)) {
+            return (_a = __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]) !== null && _a !== void 0 ? _a : null;
+        }
+        return (_d = (_c = (_b = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _b === void 0 ? void 0 : _b.get()) !== null && _c !== void 0 ? _c : __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]) !== null && _d !== void 0 ? _d : null;
+    }
+    /**
      * Prepares single inputs and sets its current values.
      *
      * @since 0.1.0-beta.0
@@ -428,7 +453,7 @@ export class SettingsMenu {
             return;
         }
         return this._setup_attr_key(attr).then(() => {
-            var _a, _b, _c, _d;
+            var _a;
             const value = input.getAttribute('value');
             // returns
             if (!value) {
@@ -442,7 +467,7 @@ export class SettingsMenu {
                 }
                 return;
             }
-            const current = (_c = (_b = (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.get()) !== null && _b !== void 0 ? _b : __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr]) !== null && _c !== void 0 ? _c : null;
+            const current = this._get_current_value(attr);
             if (this.opts.debug) {
                 console.debug('SettingsMenu._update_input()', {
                     input,
@@ -451,7 +476,7 @@ export class SettingsMenu {
                     current,
                     checked: `${value}` == `${current}`,
                     localStorage: window.localStorage.getItem(this.cookieNamer(attr)),
-                    cookie: (_d = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _d === void 0 ? void 0 : _d.get(),
+                    cookie: (_a = __classPrivateFieldGet(this, _SettingsMenu_cookies, "f")[attr]) === null || _a === void 0 ? void 0 : _a.get(),
                     default: __classPrivateFieldGet(this, _SettingsMenu_defaults, "f")[attr],
                     menu: this.menu.id,
                 });
@@ -521,19 +546,22 @@ _SettingsMenu_attributeKeys = new WeakMap(), _SettingsMenu_cookies = new WeakMap
         var _a;
         const cookieNamer = (attr) => { var _a; return ((_a = opts.cookiePrefix) !== null && _a !== void 0 ? _a : '') + attr; };
         const targetElement = document.querySelector(((_a = opts.selectors) === null || _a === void 0 ? void 0 : _a.target) || ':root');
+        let menus = new Promise(() => { });
         window.addEventListener('load', async () => {
             const settingsMenus = document.querySelectorAll('[data-settings-menu]');
             /*
              * Setting up each found menu.
              */
-            await SettingsMenu.run(settingsMenus, Object.assign(Object.assign({}, opts), { cookieNamer,
+            menus = SettingsMenu.run(settingsMenus, Object.assign(Object.assign({}, opts), { cookieNamer,
                 targetElement }));
         }, { once: true });
         if (opts.debug) {
-            console.debug('SettingsMenu.runOnLoad()', {
+            menus.then(() => console.debug('SettingsMenu.runOnLoad()', {
                 attrsToSet,
                 targetElement,
-            });
+                opts,
+                menus,
+            }));
         }
         if (attrsToSet.length && targetElement) {
             attrsToSet.forEach(attr => {
@@ -553,6 +581,7 @@ _SettingsMenu_attributeKeys = new WeakMap(), _SettingsMenu_cookies = new WeakMap
                 }
             });
         }
+        return menus;
     }
     SettingsMenu.runOnLoad = runOnLoad;
     /**

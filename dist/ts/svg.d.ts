@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.4
+ * @maddimathon/utility-astro@0.3.5
  * @license MIT
  */
 export declare const SVG: {

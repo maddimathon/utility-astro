@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.4
+ * @maddimathon/utility-astro@0.3.5
  * @license MIT
  */
 /**
@@ -87,6 +87,16 @@ export declare class SettingsMenu {
      */
     update_allInputs(): Promise<void>;
     /**
+     * @since 0.3.5
+     */
+    protected _always_use_default_value(attr: string): boolean;
+    /**
+     * Get the current value for a setting, falling back to defaults.
+     *
+     * @since 0.3.5
+     */
+    protected _get_current_value(attr: string): null | string;
+    /**
      * Prepares single inputs and sets its current values.
      *
      * @since 0.1.0-beta.0
@@ -116,7 +126,7 @@ export declare namespace SettingsMenu {
      *
      * @since 0.1.0-beta.0
      */
-    function runOnLoad(opts?: Partial<SettingsMenu.Opts<SettingsMenu.Selectors.Mapper>>, attrsToSet?: string[]): Promise<void>;
+    function runOnLoad(opts?: Partial<SettingsMenu.Opts<SettingsMenu.Selectors.Mapper>>, attrsToSet?: string[]): Promise<SettingsMenu[]>;
     /**
      * Options for the configuration of {@link SettingsMenu} instances.
      *

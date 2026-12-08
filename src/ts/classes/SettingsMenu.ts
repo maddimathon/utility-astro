@@ -473,7 +473,9 @@ export class SettingsMenu {
             return;
         }
 
-        const value = input.getAttribute( 'value' );
+        const value = this._always_use_default_value( attr )
+            ? this.#defaults[ attr ]
+            : input.getAttribute( 'value' );
 
         // returns
         if ( !value ) {
@@ -547,6 +549,32 @@ export class SettingsMenu {
     }
 
     /**
+     * @since 0.3.5
+     */
+    protected _always_use_default_value( attr: string ): boolean {
+        // returns
+        if ( attr === 'contrast-mode' && this.#defaults[ attr ] === 'forced-colors' ) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Get the current value for a setting, falling back to defaults.
+     * 
+     * @since 0.3.5
+     */
+    protected _get_current_value( attr: string ): null | string {
+        // returns
+        if ( this._always_use_default_value( attr ) ) {
+            return this.#defaults[ attr ] ?? null;
+        }
+
+        return this.#cookies[ attr ]?.get() ?? this.#defaults[ attr ] ?? null;
+    }
+
+    /**
      * Prepares single inputs and sets its current values.
      * 
      * @since 0.1.0-beta.0
@@ -583,9 +611,7 @@ export class SettingsMenu {
                     return;
                 }
 
-                const current = this.#cookies[ attr ]?.get()
-                    ?? this.#defaults[ attr ]
-                    ?? null;
+                const current = this._get_current_value( attr );
 
                 if ( this.opts.debug ) {
                     console.debug( 'SettingsMenu._update_input()', {
@@ -695,18 +721,19 @@ export namespace SettingsMenu {
     export async function runOnLoad(
         opts: Partial<SettingsMenu.Opts<SettingsMenu.Selectors.Mapper>> = {},
         attrsToSet: string[] = [],
-    ): Promise<void> {
+    ): Promise<SettingsMenu[]> {
         const cookieNamer = ( attr: string ) => ( opts.cookiePrefix ?? '' ) + attr;
         const targetElement = document.querySelector<HTMLHtmlElement | HTMLBodyElement>( opts.selectors?.target || ':root' );
 
-        window.addEventListener( 'load', async () => {
+        let menus: Promise<SettingsMenu[]> = new Promise( () => { } );
 
+        window.addEventListener( 'load', async () => {
             const settingsMenus = document.querySelectorAll<HTMLElement>( '[data-settings-menu]' );
 
             /*
              * Setting up each found menu.
              */
-            await SettingsMenu.run( settingsMenus, {
+            menus = SettingsMenu.run( settingsMenus, {
                 ...opts,
                 cookieNamer,
                 targetElement,
@@ -714,10 +741,14 @@ export namespace SettingsMenu {
         }, { once: true } );
 
         if ( opts.debug ) {
-            console.debug( 'SettingsMenu.runOnLoad()', {
-                attrsToSet,
-                targetElement,
-            } );
+            menus.then(
+                () => console.debug( 'SettingsMenu.runOnLoad()', {
+                    attrsToSet,
+                    targetElement,
+                    opts,
+                    menus,
+                } )
+            );
         }
 
         if ( attrsToSet.length && targetElement ) {
@@ -744,6 +775,8 @@ export namespace SettingsMenu {
                 }
             );
         }
+
+        return menus;
     }
 
     /**

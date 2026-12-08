@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-astro@0.3.4
+ * @maddimathon/utility-astro@0.3.5
  * @license MIT
  */
 import type { HTMLTag as HTMLTag_Astro, HTMLAttributes as HTMLAttributes_Astro } from 'astro/types';
