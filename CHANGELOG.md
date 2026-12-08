@@ -19,6 +19,12 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.4** — 2026-12-07
+
+### Fixed
+- Another minor fix to toggle styles
+
+
 ## **0.3.3** — 2026-12-04
 
 ### Changed

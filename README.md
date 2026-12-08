@@ -6,7 +6,7 @@ children:
 ---
 
 <!--README_HEADER-->
-# Utility Astro @ 0.3.4-draft
+# Utility Astro @ 0.3.4
 <!--/README_HEADER-->
 
 <!--README_DESC-->
@@ -27,10 +27,10 @@ or
 
 <!--README_INSTALL-->
 ```sh
-npm i -D @maddimathon/utility-astro@^0.3.3
+npm i -D @maddimathon/utility-astro@^0.3.4
 
 # for pre-releases
-npm i -D github:maddimathon/utility-astro#semver:^0.3.3
+npm i -D github:maddimathon/utility-astro#semver:^0.3.4
 ```
 <!--/README_INSTALL-->
 
